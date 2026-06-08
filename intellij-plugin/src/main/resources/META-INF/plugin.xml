@@ -1,0 +1,68 @@
+<idea-plugin>
+    <id>com.sibghat.resourceoptimizer.intellij</id>
+    <name>Android Resource Optimizer</name>
+    <version>1.0.0</version>
+    <vendor email="support@resourceoptimizer.dev" url="https://github.com/sibghat/resource-optimizer">
+        Sibghat
+    </vendor>
+
+    <description><![CDATA[
+        <p>Analyzes Android project resources to identify unused strings, drawables, and layouts,
+        detect duplicates, and estimate APK size savings — all inside Android Studio or IntelliJ IDEA.</p>
+        <ul>
+            <li>Find unused strings, drawables, layouts</li>
+            <li>Detect duplicate images and string values</li>
+            <li>Resource usage map with file:line references</li>
+            <li>APK size savings estimation</li>
+            <li>Safe dry-run cleanup (no automatic deletion)</li>
+        </ul>
+    ]]></description>
+
+    <!-- Compatible with IntelliJ IDEA 2024.1+ and Android Studio Jellyfish+ -->
+    <idea-version since-build="241" until-build="251.*"/>
+
+    <depends>com.intellij.modules.platform</depends>
+    <depends>com.intellij.java</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+
+        <!-- Tool Window: right-side panel -->
+        <toolWindow
+            id="Resource Optimizer"
+            anchor="right"
+            secondary="false"
+            icon="/icons/resource_optimizer.svg"
+            factoryClass="com.sibghat.resourceoptimizer.plugin.toolwindow.ResourceOptimizerToolWindowFactory"/>
+
+        <!-- Project-level service: holds analysis state per project -->
+        <projectService
+            serviceImplementation="com.sibghat.resourceoptimizer.plugin.services.AnalysisService"/>
+
+    </extensions>
+
+    <actions>
+        <group
+            id="ResourceOptimizer.ActionGroup"
+            text="Resource Optimizer"
+            description="Android Resource Optimizer actions"
+            popup="true">
+            <add-to-group group-id="ToolsMenu" anchor="last"/>
+
+            <action
+                id="ResourceOptimizer.ScanProject"
+                class="com.sibghat.resourceoptimizer.plugin.actions.ScanProjectAction"
+                text="Scan Project Resources"
+                description="Scan the current project for unused and duplicate resources"
+                icon="AllIcons.Actions.Find"/>
+
+            <action
+                id="ResourceOptimizer.GenerateReport"
+                class="com.sibghat.resourceoptimizer.plugin.actions.GenerateReportAction"
+                text="Generate Resource Report"
+                description="Generate a JSON resource optimization report"
+                icon="AllIcons.Actions.GeneratedFolder"/>
+
+        </group>
+    </actions>
+
+</idea-plugin>

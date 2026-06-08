@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16">
+  <!-- Background circle -->
+  <circle cx="8" cy="8" r="7" fill="#4A90D9" opacity="0.9"/>
+  <!-- Gear teeth (simplified) -->
+  <rect x="7" y="1" width="2" height="2.5" rx="0.5" fill="white"/>
+  <rect x="7" y="12.5" width="2" height="2.5" rx="0.5" fill="white"/>
+  <rect x="1" y="7" width="2.5" height="2" rx="0.5" fill="white"/>
+  <rect x="12.5" y="7" width="2.5" height="2" rx="0.5" fill="white"/>
+  <!-- Diagonal teeth -->
+  <rect x="2.5" y="2.5" width="2" height="2" rx="0.5" fill="white" transform="rotate(45 3.5 3.5)"/>
+  <rect x="11.5" y="2.5" width="2" height="2" rx="0.5" fill="white" transform="rotate(45 12.5 3.5)"/>
+  <rect x="2.5" y="11.5" width="2" height="2" rx="0.5" fill="white" transform="rotate(45 3.5 12.5)"/>
+  <rect x="11.5" y="11.5" width="2" height="2" rx="0.5" fill="white" transform="rotate(45 12.5 12.5)"/>
+  <!-- Centre circle cutout -->
+  <circle cx="8" cy="8" r="2.5" fill="#4A90D9"/>
+  <circle cx="8" cy="8" r="1.5" fill="white" opacity="0.6"/>
+</svg>
