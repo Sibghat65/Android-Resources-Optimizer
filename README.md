@@ -26,7 +26,7 @@
 ```
 ResoucerOptimizer/
 ├── core/                   # Shared analysis library (used by both plugins)
-├── gradle-plugin/          # com.sibghat.resource.optimizer Gradle plugin
+├── gradle-plugin/          # io.github.sibghat65.resource-optimizer Gradle plugin
 ├── intellij-plugin/        # Android Studio / IntelliJ IDEA plugin
 └── gradle/
     └── libs.versions.toml  # Version catalog
@@ -43,7 +43,7 @@ In your Android app's `build.gradle.kts`:
 ```kotlin
 plugins {
     id("com.android.application")
-    id("com.sibghat.resource.optimizer") version "1.0.0"
+    id("io.github.sibghat65.resource-optimizer") version "1.0.0"
 }
 
 // Optional configuration (defaults shown):
@@ -185,7 +185,7 @@ Searches for usage in:
 
 ```bash
 # Clone
-git clone https://github.com/your-org/resource-optimizer.git
+git clone https://github.com/Sibghat65/Android-Resources-Optimizer.git
 cd resource-optimizer
 
 # Build all modules

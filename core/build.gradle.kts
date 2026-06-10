@@ -3,7 +3,7 @@ plugins {
     alias(libs.plugins.kotlin.serialization)
 }
 
-group = "com.sibghat.resourceoptimizer"
+group = "io.github.sibghat65"
 version = "1.0.0"
 
 dependencies {

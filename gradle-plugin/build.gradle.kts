@@ -4,16 +4,16 @@ plugins {
     alias(libs.plugins.gradle.plugin.publish)
 }
 
-group = "com.sibghat.resourceoptimizer"
+group = "io.github.sibghat65"
 version = "1.0.0"
 
 gradlePlugin {
-    website.set("https://github.com/sibghat/resource-optimizer")
-    vcsUrl.set("https://github.com/sibghat/resource-optimizer.git")
+    website.set("https://github.com/Sibghat65/Android-Resources-Optimizer")
+    vcsUrl.set("https://github.com/Sibghat65/Android-Resources-Optimizer.git")
 
     plugins {
         create("resourceOptimizerPlugin") {
-            id = "com.sibghat.resource.optimizer"
+            id = "io.github.sibghat65.resource-optimizer"
             implementationClass = "com.sibghat.resourceoptimizer.gradle.ResourceOptimizerPlugin"
             displayName = "Android Resource Optimizer"
             description = "Detects unused and duplicate Android resources, maps usage, and estimates APK size savings."

@@ -6,7 +6,7 @@ plugins {
     alias(libs.plugins.intellij.platform)
 }
 
-group = "com.sibghat.resourceoptimizer"
+group = "io.github.sibghat65"
 version = "1.0.0"
 
 repositories {
@@ -39,7 +39,7 @@ intellijPlatform {
 
         vendor {
             name = "Sibghat"
-            url = "https://github.com/sibghat/resource-optimizer"
+            url = "https://github.com/Sibghat65/Android-Resources-Optimizer"
         }
     }
 }
