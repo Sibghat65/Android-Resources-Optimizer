@@ -22,8 +22,16 @@ gradlePlugin {
     }
 }
 
+kotlin {
+    sourceSets {
+        main {
+            kotlin.srcDir(file("../core/src/main/kotlin"))
+        }
+    }
+}
+
 dependencies {
-    implementation(project(":core"))
+    implementation(libs.okio)
     implementation(libs.kotlinx.serialization.json)
     implementation(gradleApi())
 

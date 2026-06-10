@@ -17,7 +17,7 @@ import org.gradle.api.Project
  *
  * // Optional configuration:
  * resourceOptimizer {
- *     dryRun = true
+ *     autoClean = false
  *     reportDir = "build/reports/resource-optimizer"
  * }
  * ```
@@ -37,7 +37,7 @@ class ResourceOptimizerPlugin : Plugin<Project> {
             task.description = "Analyses Android resources for unused items, duplicates, and size optimisation opportunities."
 
             // Wire extension properties into task inputs (for up-to-date checks)
-            task.dryRun.set(extension.dryRun)
+            task.autoClean.set(extension.autoClean)
             task.reportDir.set(
                 project.layout.buildDirectory.dir(extension.reportDir)
             )

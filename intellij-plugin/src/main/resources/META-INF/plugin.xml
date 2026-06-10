@@ -14,7 +14,7 @@
             <li>Detect duplicate images and string values</li>
             <li>Resource usage map with file:line references</li>
             <li>APK size savings estimation</li>
-            <li>Safe dry-run cleanup (no automatic deletion)</li>
+            <li>Safe AutoClean preview (no automatic deletion)</li>
         </ul>
     ]]></description>
 

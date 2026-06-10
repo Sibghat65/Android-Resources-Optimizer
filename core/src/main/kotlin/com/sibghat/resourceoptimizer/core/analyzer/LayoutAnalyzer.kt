@@ -38,10 +38,9 @@ class LayoutAnalyzer(private val scanner: ProjectScanner) {
         val declarations = collectDeclarations()
         if (declarations.isEmpty()) return AnalysisResult(emptyList(), emptyMap())
 
-        val usageMap = buildUsageMap(declarations.keys)
-        val unused = declarations
-            .filter { (name, _) -> usageMap[name].isNullOrEmpty() }
-            .map { (_, entry) -> entry }
+        val declaredNames = declarations.map { it.name }.toSet()
+        val usageMap = buildUsageMap(declaredNames)
+        val unused = declarations.filter { entry -> usageMap[entry.name].isNullOrEmpty() }
 
         val qualifiedMap = usageMap
             .filterValues { it.isNotEmpty() }
@@ -55,17 +54,16 @@ class LayoutAnalyzer(private val scanner: ProjectScanner) {
 
     // ─── Private helpers ──────────────────────────────────────────────────────
 
-    private fun collectDeclarations(): Map<String, ResourceEntry> {
-        val declarations = mutableMapOf<String, ResourceEntry>()
+    private fun collectDeclarations(): List<ResourceEntry> {
+        val declarations = mutableListOf<ResourceEntry>()
         for (file in scanner.layoutFiles) {
             val name = file.nameWithoutExtension
-            declarations.putIfAbsent(
-                name,
+            declarations.add(
                 ResourceEntry(
                     name = name,
                     file = file.toRelativeString(scanner.projectRoot),
                     type = ResourceType.LAYOUT,
-                ),
+                )
             )
         }
         return declarations

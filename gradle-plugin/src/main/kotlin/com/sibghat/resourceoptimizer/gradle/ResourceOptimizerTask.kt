@@ -1,6 +1,7 @@
 package com.sibghat.resourceoptimizer.gradle
 
 import com.sibghat.resourceoptimizer.core.ResourceOptimizerEngine
+import com.sibghat.resourceoptimizer.core.cleaner.ResourceCleaner
 import com.sibghat.resourceoptimizer.core.util.ReportSerializer
 import org.gradle.api.DefaultTask
 import org.gradle.api.file.DirectoryProperty
@@ -26,9 +27,9 @@ abstract class ResourceOptimizerTask : DefaultTask() {
     @get:PathSensitive(PathSensitivity.RELATIVE)
     abstract val projectRootDir: DirectoryProperty
 
-    /** Whether to simulate deletions (true) or apply them (false). */
+    /** Whether to automatically delete unused resources (true) or simulate (false). */
     @get:Input
-    abstract val dryRun: Property<Boolean>
+    abstract val autoClean: Property<Boolean>
 
     /** Directory where the JSON report will be written. */
     @get:OutputDirectory
@@ -43,7 +44,7 @@ abstract class ResourceOptimizerTask : DefaultTask() {
         logger.lifecycle("════════════════════════════════════════════")
         logger.lifecycle("  ⚙  Android Resource Optimizer")
         logger.lifecycle("════════════════════════════════════════════")
-        logger.lifecycle("  Mode     : ${if (dryRun.get()) "DRY-RUN (safe)" else "⚠ APPLY MODE"}")
+        logger.lifecycle("  Mode     : ${if (autoClean.get()) "AutoClean: Enabled (⚠ APPLY)" else "AutoClean: Disabled (safe)"}")
         logger.lifecycle("  Project  : ${rootFile.absolutePath}")
         logger.lifecycle("  Report   : ${reportFile.absolutePath}")
         logger.lifecycle("════════════════════════════════════════════")
@@ -72,6 +73,30 @@ abstract class ResourceOptimizerTask : DefaultTask() {
         } else {
             logger.lifecycle("  ⚠  Issues detected. See full report:")
             logger.lifecycle("     file://${reportFile.absolutePath}")
+
+            // Run the cleaner for all unused resources (strings, drawables, and layouts)
+            val cleaner = ResourceCleaner(rootFile, autoClean.get())
+            val deletableResources = report.unusedStrings + report.unusedDrawables + report.unusedLayouts
+
+            if (deletableResources.isNotEmpty()) {
+                logger.lifecycle("")
+                logger.lifecycle("  🧹 Executing Cleanup...")
+                val cleanResult = cleaner.clean(deletableResources)
+                logger.lifecycle("  ─────────────────────────────────────────")
+                logger.lifecycle("  Mode      : ${cleanResult.mode}")
+                logger.lifecycle("  Attempted : ${cleanResult.attempted} resource(s)")
+                logger.lifecycle("  Succeeded : ${cleanResult.succeeded.size} resource(s) cleaned")
+                if (cleanResult.failed.isNotEmpty()) {
+                    logger.lifecycle("  Failed    : ${cleanResult.failed.size} resource(s) failed")
+                    cleanResult.failed.forEach {
+                        logger.lifecycle("    ✗ ${it.path} — ${it.reason}")
+                    }
+                }
+                logger.lifecycle("  Freed     : ${"%.2f".format(cleanResult.totalFreedKb)} KB")
+                if (cleanResult.mode == "AutoClean: Disabled") {
+                    logger.lifecycle("  [Safe Mode] No modifications were actually applied.")
+                }
+            }
         }
         logger.lifecycle("════════════════════════════════════════════")
     }

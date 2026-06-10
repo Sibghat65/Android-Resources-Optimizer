@@ -21,7 +21,7 @@ import javax.swing.border.EmptyBorder
  * ┌─────────────────────────────────────────────┐
  * │  [Header] ⚙ Android Resource Optimizer      │
  * ├─────────────────────────────────────────────┤
- * │  [Toolbar] [Scan] [Report] [Clean Dry-Run]  │
+ * │  [Toolbar] [Scan] [Report] [AutoClean Preview] │
  * ├─────────────────────────────────────────────┤
  * │  [Status bar]  Analysis complete — 12 issues│
  * ├─────────────────────────────────────────────┤
@@ -111,7 +111,7 @@ class ResourceOptimizerToolWindow(private val project: Project) {
         toolbar.add(makeButton("Scan Project", AllIcons.Actions.Find) { scanProject() })
         toolbar.add(makeButton("Generate Report", AllIcons.Actions.GeneratedFolder) { generateReport() })
         toolbar.add(JSeparator(SwingConstants.VERTICAL).apply { preferredSize = Dimension(1, 24) })
-        toolbar.add(makeButton("🛡 Clean (Dry Run)", AllIcons.Actions.GC) { cleanDryRun() })
+        toolbar.add(makeButton("🛡 AutoClean (Preview)", AllIcons.Actions.GC) { previewAutoClean() })
 
         return toolbar
     }
@@ -160,7 +160,7 @@ class ResourceOptimizerToolWindow(private val project: Project) {
         )
     }
 
-    private fun cleanDryRun() {
+    private fun previewAutoClean() {
         val report = analysisService.lastReport
         if (report == null) {
             JOptionPane.showMessageDialog(
@@ -173,7 +173,7 @@ class ResourceOptimizerToolWindow(private val project: Project) {
         }
         val totalDeletable = report.unusedStrings.size + report.unusedDrawables.size + report.unusedLayouts.size
         val message = buildString {
-            appendLine("DRY-RUN MODE — No files will be deleted.")
+            appendLine("AutoClean: Disabled (Preview Mode) — No files will be deleted.")
             appendLine()
             appendLine("Would remove:")
             appendLine("  • ${report.unusedStrings.size} unused string(s)")
@@ -184,10 +184,10 @@ class ResourceOptimizerToolWindow(private val project: Project) {
             appendLine()
             appendLine("Total: $totalDeletable item(s)")
             appendLine()
-            appendLine("⚠  To apply, use ./gradlew resourceOptimize with dryRun=false")
+            appendLine("⚠  To apply, use ./gradlew resourceOptimize with autoClean=true")
             appendLine("   after reviewing the full report.")
         }
-        JOptionPane.showMessageDialog(content, message, "Clean (Dry Run)", JOptionPane.WARNING_MESSAGE)
+        JOptionPane.showMessageDialog(content, message, "AutoClean (Preview)", JOptionPane.WARNING_MESSAGE)
     }
 
     // ─── State helpers ─────────────────────────────────────────────────────

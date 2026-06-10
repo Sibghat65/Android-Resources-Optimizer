@@ -62,4 +62,20 @@ class DrawableAnalyzerTest {
         assertTrue(result.unusedDrawables.isEmpty())
         assertTrue(result.resourceMap.isEmpty())
     }
+
+    @Test
+    fun `detects unused drawable across multiple density folders`() {
+        val xhdpiDir = File(tempDir, "src/main/res/drawable-xhdpi").also { it.mkdirs() }
+        File(drawableDir, "ic_unused.xml").writeText("<vector/>")
+        File(xhdpiDir, "ic_unused.xml").writeText("<vector/>")
+
+        val result = DrawableAnalyzer(ProjectScanner(tempDir)).analyze()
+
+        assertEquals(2, result.unusedDrawables.size)
+        val names = result.unusedDrawables.map { it.name }
+        val files = result.unusedDrawables.map { it.file }
+        assertTrue(names.all { it == "ic_unused" })
+        assertTrue(files.contains("src/main/res/drawable/ic_unused.xml"))
+        assertTrue(files.contains("src/main/res/drawable-xhdpi/ic_unused.xml"))
+    }
 }

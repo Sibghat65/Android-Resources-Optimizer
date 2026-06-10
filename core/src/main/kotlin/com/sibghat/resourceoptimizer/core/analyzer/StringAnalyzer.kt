@@ -51,9 +51,9 @@ class StringAnalyzer(private val scanner: ProjectScanner) {
         val declarations = collectDeclarations()
         if (declarations.isEmpty()) return AnalysisResult(emptyList(), emptyMap())
 
-        val usageMap = buildUsageMap(declarations.keys)
-        val unused = declarations.filter { (name, _) -> usageMap[name].isNullOrEmpty() }
-            .map { (_, entry) -> entry }
+        val declaredNames = declarations.map { it.name }.toSet()
+        val usageMap = buildUsageMap(declaredNames)
+        val unused = declarations.filter { entry -> usageMap[entry.name].isNullOrEmpty() }
 
         val qualifiedMap = usageMap
             .filterValues { it.isNotEmpty() }
@@ -70,20 +70,20 @@ class StringAnalyzer(private val scanner: ProjectScanner) {
     /**
      * Scans all value XML files and returns a map of string name → ResourceEntry.
      */
-    private fun collectDeclarations(): Map<String, ResourceEntry> {
-        val declarations = mutableMapOf<String, ResourceEntry>()
+    private fun collectDeclarations(): List<ResourceEntry> {
+        val declarations = mutableListOf<ResourceEntry>()
         for (file in scanner.valueFiles) {
             if (!file.name.contains("string", ignoreCase = true)) continue
             val lines = FileScanner.findMatchingLines(file, DECLARATION_REGEX)
             for ((lineNum, lineContent) in lines) {
                 val match = DECLARATION_REGEX.find(lineContent) ?: continue
                 val name = match.groupValues[1]
-                declarations[name] = ResourceEntry(
+                declarations.add(ResourceEntry(
                     name = name,
                     file = file.toRelativeString(scanner.projectRoot),
                     line = lineNum,
                     type = ResourceType.STRING,
-                )
+                ))
             }
         }
         return declarations

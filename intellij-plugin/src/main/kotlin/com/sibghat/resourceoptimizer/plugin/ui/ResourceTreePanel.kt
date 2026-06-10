@@ -4,12 +4,13 @@ import com.intellij.openapi.fileEditor.OpenFileDescriptor
 import com.intellij.openapi.project.Project
 import com.intellij.openapi.vfs.LocalFileSystem
 import com.intellij.ui.ColoredTreeCellRenderer
+import com.intellij.ui.DoubleClickListener
 import com.intellij.ui.SimpleTextAttributes
 import com.intellij.ui.treeStructure.Tree
-import com.sibghat.resourceoptimizer.core.model.DuplicateGroup
 import com.sibghat.resourceoptimizer.core.model.ResourceEntry
 import com.sibghat.resourceoptimizer.core.model.ResourceReport
 import java.awt.Font
+import java.awt.event.MouseEvent
 import java.io.File
 import javax.swing.JTree
 import javax.swing.tree.DefaultMutableTreeNode
@@ -41,11 +42,13 @@ class ResourceTreePanel(private val project: Project) {
     val tree: Tree = Tree(DefaultTreeModel(DefaultMutableTreeNode("No results yet"))).apply {
         isRootVisible = false
         setCellRenderer(ResourceTreeCellRenderer())
-        addMouseListener(object : java.awt.event.MouseAdapter() {
-            override fun mouseClicked(e: java.awt.event.MouseEvent) {
-                if (e.clickCount == 2) navigateToSelection()
+        
+        object : DoubleClickListener() {
+            override fun onDoubleClick(event: MouseEvent): Boolean {
+                navigateToSelection(event)
+                return true
             }
-        })
+        }.installOn(this)
     }
 
     // ─── Public API ────────────────────────────────────────────────────────
@@ -131,8 +134,13 @@ class ResourceTreePanel(private val project: Project) {
 
     // ─── Navigation ────────────────────────────────────────────────────────
 
-    private fun navigateToSelection() {
-        val selected = tree.lastSelectedPathComponent as? DefaultMutableTreeNode ?: return
+    private fun navigateToSelection(e: MouseEvent? = null) {
+        val selected = if (e != null) {
+            val path = tree.getPathForLocation(e.x, e.y) ?: return
+            path.lastPathComponent as? DefaultMutableTreeNode ?: return
+        } else {
+            tree.lastSelectedPathComponent as? DefaultMutableTreeNode ?: return
+        }
         val data = selected.userObject as? NodeData ?: return
         val filePath = data.filePath ?: return
 

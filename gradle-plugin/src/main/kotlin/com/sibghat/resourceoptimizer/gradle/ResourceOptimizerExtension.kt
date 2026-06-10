@@ -10,7 +10,7 @@ import javax.inject.Inject
  * Accessible in build scripts via:
  * ```kotlin
  * resourceOptimizer {
- *     dryRun = true
+ *     autoClean = false
  *     reportDir = "build/reports/resource-optimizer"
  * }
  * ```
@@ -18,10 +18,10 @@ import javax.inject.Inject
 open class ResourceOptimizerExtension @Inject constructor(objects: ObjectFactory) {
 
     /**
-     * When true, no files are deleted — only a report is generated.
-     * Defaults to `true` for safety.
+     * When true, unused resources are automatically deleted.
+     * Defaults to `false` for safety.
      */
-    val dryRun: Property<Boolean> = objects.property(Boolean::class.java).convention(true)
+    val autoClean: Property<Boolean> = objects.property(Boolean::class.java).convention(false)
 
     /**
      * Directory (relative to the build directory) where the JSON report will be written.

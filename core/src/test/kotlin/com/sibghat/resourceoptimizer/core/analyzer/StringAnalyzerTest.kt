@@ -104,4 +104,33 @@ class StringAnalyzerTest {
         assertTrue(result.unusedStrings.isEmpty())
         assertTrue(result.resourceMap.isEmpty())
     }
+
+    @Test
+    fun `detects unused string across multiple language value files`() {
+        File(resDir, "strings.xml").writeText(
+            """
+            <resources>
+                <string name="unused_string">Goodbye</string>
+            </resources>
+            """.trimIndent()
+        )
+        val arResDir = File(tempDir, "src/main/res/values-ar").also { it.mkdirs() }
+        File(arResDir, "strings.xml").writeText(
+            """
+            <resources>
+                <string name="unused_string">مع السلامة</string>
+            </resources>
+            """.trimIndent()
+        )
+
+        val scanner = ProjectScanner(tempDir)
+        val result = StringAnalyzer(scanner).analyze()
+
+        assertEquals(2, result.unusedStrings.size)
+        val names = result.unusedStrings.map { it.name }
+        val files = result.unusedStrings.map { it.file }
+        assertTrue(names.all { it == "unused_string" })
+        assertTrue(files.contains("src/main/res/values/strings.xml"))
+        assertTrue(files.contains("src/main/res/values-ar/strings.xml"))
+    }
 }

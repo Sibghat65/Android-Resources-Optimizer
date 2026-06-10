@@ -67,10 +67,29 @@ class ProjectScanner(val projectRoot: File) {
     }
 
     private fun collectResourceXmlFiles(): List<File> {
-        if (!resDir.isDirectory) return emptyList()
-        return resDir.walkTopDown()
-            .filter { it.isFile && it.extension == "xml" }
-            .toList()
+        val xmlFiles = mutableListOf<File>()
+
+        // 1. Find and include all AndroidManifest.xml files (ignoring build/intermediate dirs)
+        if (projectRoot.isDirectory) {
+            projectRoot.walkTopDown()
+                .filter { 
+                    it.isFile && 
+                    it.name == "AndroidManifest.xml" && 
+                    !it.absolutePath.contains("${File.separator}build${File.separator}") && 
+                    !it.absolutePath.contains("${File.separator}.gradle${File.separator}")
+                }
+                .forEach { xmlFiles.add(it) }
+        }
+
+        // 2. Include all XML resource files under the res/ directory
+        if (resDir.isDirectory) {
+            xmlFiles.addAll(
+                resDir.walkTopDown()
+                    .filter { it.isFile && it.extension == "xml" }
+            )
+        }
+
+        return xmlFiles.distinct()
     }
 
     private fun collectValueFiles(): List<File> {

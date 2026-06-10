@@ -15,7 +15,7 @@
 | 🔁 Duplicate string value detection | ✅ |
 | 📊 Resource usage map with file:line | ✅ |
 | 💾 Estimated APK size savings | ✅ |
-| 🛡 Safe dry-run cleanup | ✅ |
+| 🛡 Safe AutoClean (Preview) | ✅ |
 | 🎭 Compose `painterResource` / `stringResource` support | ✅ |
 | 🏢 Multimodule support | 🔜 Planned |
 
@@ -26,7 +26,7 @@
 ```
 ResoucerOptimizer/
 ├── core/                   # Shared analysis library (used by both plugins)
-├── gradle-plugin/          # com.resource.optimizer Gradle plugin
+├── gradle-plugin/          # com.sibghat.resource.optimizer Gradle plugin
 ├── intellij-plugin/        # Android Studio / IntelliJ IDEA plugin
 └── gradle/
     └── libs.versions.toml  # Version catalog
@@ -43,12 +43,12 @@ In your Android app's `build.gradle.kts`:
 ```kotlin
 plugins {
     id("com.android.application")
-    id("com.resource.optimizer") version "1.0.0"
+    id("com.sibghat.resource.optimizer") version "1.0.0"
 }
 
 // Optional configuration (defaults shown):
 resourceOptimizer {
-    dryRun = true                           // never deletes automatically
+    autoClean = false                       // never deletes automatically
     reportDir = "reports/resource-optimizer"
 }
 ```
@@ -118,7 +118,7 @@ The **Resource Optimizer** tool window appears in the right sidebar:
 |---|---|
 | **Scan Project** | Runs the full analysis in the background |
 | **Generate Report** | Opens the JSON report in the editor |
-| **🛡 Clean (Dry Run)** | Shows what would be deleted, without touching files |
+| **🛡 AutoClean (Preview)** | Shows what would be deleted, without touching files |
 
 Double-click any item in the results tree to **navigate directly to the file and line**.
 
@@ -175,9 +175,9 @@ Searches for usage in:
 
 > **No file is ever deleted automatically.**
 
-- The Gradle task runs in **dry-run mode by default** (`dryRun = true`).
+- The Gradle task runs with **AutoClean disabled by default** (`autoClean = false`).
 - The IDE plugin's "Clean" button is always a **simulation** with a confirmation dialog.
-- To actually apply changes, you must explicitly set `dryRun = false` **and** confirm.
+- To actually apply changes, you must explicitly set `autoClean = true` **and** confirm.
 
 ---
 

@@ -28,7 +28,7 @@ intellijPlatform {
                 <li>Detect duplicate drawables and strings</li>
                 <li>Visual tree-view of results with clickable file navigation</li>
                 <li>Estimated APK size savings</li>
-                <li>Safe dry-run cleanup mode</li>
+                <li>Safe AutoClean preview mode</li>
             </ul>
         """.trimIndent()
 
