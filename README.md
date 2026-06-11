@@ -1,6 +1,6 @@
 # ⚙️ Android Resource Optimizer
 
-> A production-grade, open-source Gradle plugin + IntelliJ/Android Studio plugin that helps Android developers **find unused resources, detect duplicates, map usage, and estimate APK size savings** — all without touching a single file automatically.
+> A production-grade, open-source Gradle plugin that helps Android developers **find unused resources, detect duplicates, map usage, and estimate APK size savings** — all without touching a single file automatically.
 
 ---
 
@@ -25,9 +25,8 @@
 
 ```
 ResoucerOptimizer/
-├── core/                   # Shared analysis library (used by both plugins)
+├── core/                   # Shared analysis library (used by Gradle plugin)
 ├── gradle-plugin/          # io.github.sibghat65.resource-optimizer Gradle plugin
-├── intellij-plugin/        # Android Studio / IntelliJ IDEA plugin
 └── gradle/
     └── libs.versions.toml  # Version catalog
 ```
@@ -98,31 +97,6 @@ build/reports/resource-optimizer/report.json
 
 ---
 
-## 🪟 Android Studio Plugin
-
-### Installation
-
-1. Build the plugin:
-   ```bash
-   ./gradlew :intellij-plugin:buildPlugin
-   ```
-2. Install from disk:
-   - Open Android Studio → **Settings → Plugins → ⚙ → Install Plugin from Disk…**
-   - Select `intellij-plugin/build/distributions/Android Resource Optimizer-1.0.0.zip`
-
-### Usage
-
-The **Resource Optimizer** tool window appears in the right sidebar:
-
-| Button | Action |
-|---|---|
-| **Scan Project** | Runs the full analysis in the background |
-| **Generate Report** | Opens the JSON report in the editor |
-| **🛡 AutoClean (Preview)** | Shows what would be deleted, without touching files |
-
-Double-click any item in the results tree to **navigate directly to the file and line**.
-
----
 
 ## 🧱 Architecture
 
@@ -132,15 +106,15 @@ Double-click any item in the results tree to **navigate directly to the file and
 │  ProjectScanner → Analyzers → ResourceReport │
 │  StringAnalyzer  DrawableAnalyzer  Layout…   │
 │  DuplicateDetector  ResourceCleaner          │
-└──────────┬───────────────────────┬───────────┘
-           │                       │
-    ┌──────▼──────┐        ┌───────▼──────────┐
-    │ Gradle Task │        │ IntelliJ Plugin   │
-    │ :gradle-    │        │ :intellij-plugin  │
-    │  plugin     │        │ AnalysisService   │
-    │  resource-  │        │ ToolWindow + Tree │
-    │  Optimize   │        │ Actions           │
-    └─────────────┘        └──────────────────┘
+└──────────────────────┬───────────────────────┘
+                       │
+               ┌───────▼─────┐
+               │ Gradle Task │
+               │ :gradle-    │
+               │  plugin     │
+               │  resource-  │
+               │  Optimize   │
+               └─────────────┘
 ```
 
 ---
@@ -176,8 +150,7 @@ Searches for usage in:
 > **No file is ever deleted automatically.**
 
 - The Gradle task runs with **AutoClean disabled by default** (`autoClean = false`).
-- The IDE plugin's "Clean" button is always a **simulation** with a confirmation dialog.
-- To actually apply changes, you must explicitly set `autoClean = true` **and** confirm.
+- To actually apply changes, you must explicitly set `autoClean = true` in your build configuration.
 
 ---
 
@@ -194,9 +167,7 @@ cd resource-optimizer
 # Run core unit tests
 ./gradlew :core:test
 
-# Build the IntelliJ plugin zip
-./gradlew :intellij-plugin:buildPlugin
-# Output: intellij-plugin/build/distributions/*.zip
+
 ```
 
 ---
@@ -208,7 +179,7 @@ cd resource-optimizer
 - [ ] Per-resource-type APK size breakdown
 - [ ] AI-powered suggestions for resource consolidation
 - [ ] Gradle configuration cache compatibility
-- [ ] JetBrains Marketplace publishing
+
 
 ---
 
